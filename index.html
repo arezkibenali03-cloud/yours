@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عادات ذرية - تحسن بنسبة 1% يومياً</title>
+  <meta name="description" content="تحسن بنسبة 1% كل يوم. بناء المهارات وتتبع العادات باستخدام فلسفة العادات الذرية.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6a82fb;
+      --secondary: #fc5c7d;
+      --bg: #f7f8fa;
+      --white: #fff;
+      --text: #22223b;
+      --card: #f4f6fb;
+      --success: #3ecf8e;
+    }
+    * { box-sizing: border-box; }
+    html { direction: rtl; }
+    body {
+      font-family: 'Cairo', 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #e6e9f0 0%, #eef1f5 100%);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 2.7rem 1rem 2rem;
+      border-radius: 0 0 2.5rem 2.5rem;
+      box-shadow: 0 4px 32px 8px rgba(106,130,251,0.08);
+    }
+    header h1 {
+      font-size: 2.2rem;
+      margin: 0 0 0.5rem;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+    }
+    header p {
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+    .cta {
+      display: inline-block;
+      padding: 0.75em 2em;
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 700;
+      border: 0;
+      border-radius: 50px;
+      font-size: 1.08rem;
+      box-shadow: 0 2px 12px 0 rgba(106,130,251,0.04);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+    .cta:hover { background: var(--primary); color: var(--white); transform: translateY(-2px);}
+    .small-note {
+      margin-top: 1.5rem;
+      font-size: 0.98rem;
+      opacity: 0.8;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 3rem auto 2rem;
+      background: var(--bg);
+      padding: 2rem 1rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 2px 24px 0 rgba(40,60,100,0.05);
+      min-height: 60vh;
+    }
+
+    /* Habit Form */
+    #habit-form {
+      display: flex;
+      gap: 0.7em;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    #habit-form input[type="text"] {
+      flex: 1 1 150px;
+      border: 2px solid #ddd;
+      padding: 0.8em;
+      border-radius: 10px;
+      font-size: 1em;
+      outline: none;
+      transition: border 0.3s;
+    }
+    #habit-form input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+    #habit-form button {
+      background: var(--primary);
+      color: var(--white);
+      border: 0;
+      padding: 0.8em 1.5em;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+    #habit-form button:hover { background: var(--secondary); transform: scale(1.05);}
+    
+    /* Dashboard */
+    #dashboard {
+      background: linear-gradient(135deg, #e7e9f3, #f3f1fa);
+      border-radius: 1.2em;
+      padding: 1.5em 1em;
+      box-shadow: 0 2px 18px 1px #eef0fc70;
+      margin-bottom: 2.2em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5em;
+      animation: fadeIn 0.8s;
+    }
+    .dash-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3em;
+      justify-content: center;
+      width: 100%;
+    }
+    .dash-card {
+      background: var(--white);
+      border-radius: 1em;
+      padding: 1.2em 2.2em;
+      font-size: 1.2em;
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 130px;
+      text-align: center;
+      box-shadow: 0 2px 10px 1px #b1b6d311;
+      letter-spacing: -0.5px;
+    }
+
+    .progress-bar-wrap {
+      background: #e4e9fa;
+      border-radius: 99px;
+      width: 300px;
+      height: 20px;
+      margin: 0.8em auto;
+      overflow: hidden;
+      box-shadow: 0 1px 5px 0 #b4b5d54c;
+      max-width: 97vw;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.7s cubic-bezier(.79,.09,.38,.88);
+      width: 0;
+    }
+
+    /* Habits Container */
+    #habits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Habit Card */
+    .habit-card {
+      background: var(--white);
+      border-radius: 1.2rem;
+      padding: 1.8em;
+      box-shadow: 0 2px 12px 0 rgba(90,110,170,0.08);
+      position: relative;
+      transition: box-shadow 0.3s, transform 0.2s;
+      animation: fadeIn 0.7s;
+      border-left: 5px solid var(--primary);
+    }
+    .habit-card:hover {
+      box-shadow: 0 5px 25px 4px rgba(90,110,170,0.15);
+      transform: translateY(-3px);
+    }
+
+    .habit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2em;
+    }
+    .habit-title {
+      font-size: 1.3em;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    .habit-streak {
+      background: linear-gradient(135deg, var(--success), #2ec76b);
+      color: var(--white);
+      padding: 0.4em 0.8em;
+      border-radius: 20px;
+      font-size: 0.95em;
+      font-weight: 600;
+    }
+
+    /* Calendar */
+    .calendar {
+      margin: 1.5em 0;
+    }
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1em;
+      padding-bottom: 0.8em;
+      border-bottom: 2px solid #e7e7e7;
+    }
+    .calendar-month {
+      font-size: 1.1em;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .calendar-nav {
+      display: flex;
+      gap: 0.5em;
+    }
+    .calendar-nav button {
+      background: #f0f0f5;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.2s;
+    }
+    .calendar-nav button:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5em;
+      margin-bottom: 0.8em;
+    }
+    .weekday {
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.85em;
+      color: #999;
+      padding: 0.5em 0;
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5em;
+    }
+    .calendar-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85em;
+      background: #f5f5fa;
+      border: 2px solid #e7e7f0;
+      color: #999;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .calendar-day:hover {
+      border-color: var(--primary);
+      background: #f0f4ff;
+    }
+    .calendar-day.completed {
+      background: linear-gradient(135deg, var(--success), #2ec76b);
+      color: var(--white);
+      border-color: var(--success);
+      box-shadow: 0 3px 10px rgba(62, 207, 142, 0.3);
+    }
+    .calendar-day.completed::after {
+      content: '✓';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      font-size: 0.7em;
+    }
+    .calendar-day.today {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 10px rgba(106, 130, 251, 0.4);
+    }
+    .calendar-day.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .calendar-day.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+
+    /* Habit Actions */
+    .habit-actions {
+      display: flex;
+      gap: 0.6em;
+      margin-top: 1.2em;
+    }
+    .card-btn {
+      flex: 1;
+      background: #eee;
+      color: #6767a3;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6em 0.9em;
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+    .card-btn:hover { background: #d1d1e6; color: var(--secondary);}
+    .card-btn.delete {
+      background: #fee;
+      color: #c33;
+    }
+    .card-btn.delete:hover {
+      background: #fdd;
+    }
+
+    /* Learning System */
+    .learning-steps {
+      margin-top: 1em;
+      padding-right: 0.5em;
+    }
+    .learning-step {
+      padding: 0.6em;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      font-size: 0.95em;
+      margin-bottom: 0.5em;
+      background: #f9f9fc;
+      border-right: 4px solid var(--primary);
+    }
+    .learning-step-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      margin-bottom: 0.4em;
+    }
+    .learning-step input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+    }
+    .learning-step textarea {
+      font-size: 0.9em;
+      border: 1px solid #e7e7e7;
+      border-radius: 6px;
+      padding: 0.5em;
+      resize: vertical;
+      max-height: 70px;
+      min-height: 30px;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+    }
+    .learning-step.complete {
+      background: #dcfce7;
+      border-right: 4px solid var(--success);
+      opacity: 0.8;
+    }
+
+    /* Community */
+    .community-section {
+      margin: 2.4em 0 0 0;
+      padding: 1.8em 0 0.8em 0;
+      border-top: 1.5px solid #eaecef;
+    }
+    .community-title {
+      text-align: center;
+      margin-bottom: 1em;
+      font-size: 1.15em;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .community-posts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7em;
+      justify-content: center;
+      font-size: 0.95em;
+    }
+    .com-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 0.8em 1.2em;
+      color: #56569c;
+      border: 1px solid #eeeff6;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* ABOUT ME SECTION */
+    .about-section {
+      margin-top: 3em;
+      padding: 2.2em;
+      background: linear-gradient(135deg, #fef3c7 0%, #fef08a 100%);
+      border-radius: 1.5rem;
+      border-right: 5px solid #f59e0b;
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
+      animation: fadeIn 1s;
+    }
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2em;
+      align-items: center;
+    }
+    .about-text h2 {
+      font-size: 1.8em;
+      color: #d97706;
+      margin-top: 0;
+      margin-bottom: 1em;
+      font-weight: 700;
+    }
+    .about-text p {
+      font-size: 1em;
+      line-height: 1.8;
+      color: #5a4a00;
+      margin: 0.8em 0;
+      text-align: justify;
+    }
+    .about-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8em;
+      margin-top: 1.2em;
+    }
+    .skill-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: var(--white);
+      padding: 0.6em 1.2em;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+    }
+    .about-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5em;
+    }
+    .avatar-circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      box-shadow: 0 8px 25px rgba(106, 130, 251, 0.3);
+    }
+    .about-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8em;
+      width: 100%;
+    }
+    .contact-item {
+      background: var(--white);
+      padding: 0.8em 1.2em;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.8em;
+      font-size: 0.95em;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-item:hover {
+      transform: translateX(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .contact-icon {
+      font-size: 1.3em;
+      min-width: 30px;
+    }
+
+    /* Explanation Section */
+    .explanation-section {
+      margin-top: 3em;
+      padding: 2em;
+      background: linear-gradient(135deg, #e7e9f3 0%, #f3f1fa 100%);
+      border-radius: 1.5rem;
+      border-right: 5px solid var(--primary);
+      box-shadow: 0 2px 20px rgba(106, 130, 251, 0.1);
+      animation: fadeIn 1s;
+    }
+    .explanation-section h2 {
+      font-size: 1.8em;
+      color: var(--primary);
+      margin-top: 0;
+      text-align: center;
+      margin-bottom: 1.5em;
+    }
+    .explanation-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5em;
+    }
+    .explanation-card {
+      background: var(--white);
+      padding: 1.5em;
+      border-radius: 1em;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border-right: 4px solid var(--secondary);
+      line-height: 1.8;
+    }
+    .explanation-card h3 {
+      color: var(--secondary);
+      font-size: 1.2em;
+      margin-top: 0;
+      margin-bottom: 0.8em;
+      text-align: center;
+    }
+    .explanation-card p {
+      color: #555;
+      font-size: 0.95em;
+      margin: 0.8em 0;
+      text-align: justify;
+    }
+    .book-info {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 1.5em;
+      border-radius: 1em;
+      margin-top: 1.5em;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(106, 130, 251, 0.3);
+    }
+    .book-info h3 {
+      margin-top: 0;
+      font-size: 1.2em;
+    }
+    .book-info p {
+      margin: 0.5em 0;
+      font-size: 0.95em;
+    }
+    .highlight {
+      background: #fff9e6;
+      padding: 0.2em 0.4em;
+      border-radius: 3px;
+      color: #d97706;
+      font-weight: 600;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 2em;
+      color: #999;
+    }
+
+    @media (max-width: 900px) {
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      #habits {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 650px) {
+      main { max-width: 99vw; padding: 1em 0.6em;}
+      header h1 { font-size: 1.8em; }
+      .dash-card { min-width: 90px; padding: 0.8em 1.2em; font-size: 0.95em; }
+      .explanation-section { padding: 1.2em; }
+      .calendar-day { font-size: 0.75em; }
+      .about-section { padding: 1.5em; }
+      .about-avatar { gap: 1em; }
+      .avatar-circle { width: 140px; height: 140px; font-size: 60px; }
+    }
+    @media (max-width: 480px) {
+      header { padding-top: 1.5rem; padding-bottom: 1rem; }
+      main { padding: 0.8em 0.4em; }
+      #habit-form { flex-direction: column; }
+      #habit-form input, #habit-form button { width: 100%; }
+      .calendar-day { font-size: 0.7em; }
+      .habit-title { font-size: 1.1em; }
+      .about-skills { justify-content: center; }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>تحسن بنسبة 1% يومياً 📈</h1>
+    <p>بناء العادات وتعلم مهارات جديدة باستخدام قوة التحسن اليومي الصغير.  
+      <br>
+      <span style="font-size:0.98em; opacity:0.95;">ابدأ الآن – ستندهش من تقدمك في بضعة أشهر فقط!</span>
+    </p>
+    <a href="#habits" class="cta">ابدأ رحلة التحسن</a>
+    <div class="small-note">
+      <span>مستوحى من كتاب "العادات الذرية" لجيمس كلير.</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <div style="text-align: center; width: 100%;">
+        <div style="color: #5c5c81; font-size: 1em; margin-bottom: 0.8em;">📊 التقدم اليومي</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+      <div class="dash-cards">
+        <div class="dash-card" id="today-streak">السلسلة: 0 🔥</div>
+        <div class="dash-card" id="week-progress">أسبوعي: 0%</div>
+        <div class="dash-card" id="growth">النمو السنوي: 0%</div>
+      </div>
+      <div style="font-size: 0.95em; color: #5c5c81; text-align: center; margin-top: 0.5em;">
+        ✨ استمر: الانتصارات الصغيرة يومياً تؤدي إلى قفزات عملاقة!
+      </div>
+    </section>
+
+    <!-- HABIT TRACKER FORM -->
+    <form id="habit-form" autocomplete="off">
+      <input type="text" id="habit-input" placeholder="عادة جديدة (مثال: 'قراءة 10 دقائق')" maxlength="50" required>
+      <button type="submit">➕ إضافة عادة</button>
+    </form>
+
+    <!-- HABITS DISPLAY -->
+    <section id="habits"></section>
+
+    <!-- COMMUNITY -->
+    <section class="community-section" id="community-section">
+      <div class="community-title">💬 تحفيز المجتمع</div>
+      <div class="community-posts" id="community-posts"></div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section class="about-section">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>👋 من أنا؟</h2>
+          <p>
+            أنا <strong>بن علي محمد أرزقي</strong> (Benali Mohammed Arezki)، مختص في مجالات متعددة تجمع بين الإبداع والتسويق والتطوير الشخصي.
+          </p>
+          <p>
+            أعمل كـ <strong>صانع محتوى</strong> متخصص في إنتاج محتوى عالي الجودة، و<strong>ممثل أصوات احترافي</strong> يقدم تسجيلات صوتية متميزة. 
+            كما أنني <strong>مسوق رقمي</strong> متمرس في بناء استراتيجيات تسويقية فعّالة، و<strong>مبيع محترف</strong> يتمتع بمهارات تفاوضية عالية.
+          </p>
+          <p>
+            الأهم من كل ذلك، أنا <strong>مساعد نفسي</strong> مكرس لمساعدة الناس على تحقيق أحلامهم والتغلب على تحدياتهم. 
+            أؤمن بقوة العادات الصغيرة والتحسن المستمر في تغيير الحياة.
+          </p>
+          <div class="about-skills">
+            <span class="skill-badge">🎙️ تمثيل أصوات</span>
+            <span class="skill-badge">📱 التسويق الرقمي</span>
+            <span class="skill-badge">📝 إنشاء محتوى</span>
+            <span class="skill-badge">💼 المبيعات</span>
+            <span class="skill-badge">🧠 تطوير شخصي</span>
+            <span class="skill-badge">❤️ مساعدة نفسية</span>
+          </div>
+        </div>
+        <div class="about-avatar">
+          <div class="avatar-circle">🎯</div>
+          <div class="about-contact">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <span>arezki.benali.pro@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <span>تواصل معي للاستشارات</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">🌐</span>
+              <span>محتوى يومي ومفيد</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">🚀</span>
+              <span>رحلة التحسن المستمر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLANATION SECTION IN ARABIC -->
+    <section class="explanation-section">
+      <h2>📚 حول كتاب "العادات الذرية"</h2>
+      
+      <div class="explanation-content">
+        <div class="explanation-card">
+          <h3>🎯 ما هي العادات الذرية؟</h3>
+          <p>
+            العادات الذرية هي <span class="highlight">التغييرات الصغيرة والبسيطة</span> التي تقوم بها بشكل متكرر. 
+            الكتاب ي��لمك أن <span class="highlight">التحسن بنسبة 1% يومياً</span> قد لا يبدو كثيراً، 
+            لكن عندما تتراكم هذه التحسنات الصغيرة على مدى الأيام والأسابيع والأشهر، 
+            تحصل على نتائج مذهلة وتحولات حقيقية في حياتك.
+          </p>
+        </div>
+
+        <div class="explanation-card">
+          <h3>⚙️ نظام العادات الذري</h3>
+          <p>
+            الكتاب يشرح أن العادات تتكون من أربع مراحل:
+          </p>
+          <p style="margin: 1em 0.5em;">
+            <strong>1️⃣ الإشارة:</strong> المحفز الذي يبدأ السلوك<br>
+            <strong>2️⃣ الرغبة:</strong> الدافع للقيام بالعادة<br>
+            <strong>3️⃣ الاستجابة:</strong> تنفيذ العادة فعلياً<br>
+            <strong>4️⃣ المكافأة:</strong> الفائدة التي تحصل عليها
+          </p>
+        </div>
+
+        <div class="explanation-card">
+          <h3>🔥 قوة السلسلة (Streak Power)</h3>
+          <p>
+            أحد أهم مبادئ الكتاب هو <span class="highlight">"عدم كسر السلسلة"</span>. 
+            عندما تمارس عادة بنجاح يوماً تلو الآخر، تبني سلسلة من الانتصارات الصغيرة. 
+            هذه السلسلة تصبح محفزاً قوياً يجعلك مستمراً في ممارستك لأنك لا تريد كسرها.
+          </p>
+        </div>
+
+        <div class="explanation-card">
+          <h3>🧠 الهوية والعادات</h3>
+          <p>
+            ��لكتاب يركز على أن <span class="highlight">تغيير هويتك</span> هو المفتاح الحقيقي. 
+            بدلاً من قول "أريد أن أركض"، قل "أنا شخص رياضي". 
+            كل عادة صغيرة تقوم بها تصبح تصويتاً على نوع الشخص الذي تريد أن تكونه.
+          </p>
+        </div>
+
+        <div class="explanation-card">
+          <h3>📈 الرياضيات السحرية للتحسن</h3>
+          <p>
+            إذا حسبت رياضياً، فإن <span class="highlight">التحسن بنسبة 1% يومياً</span> يعني:
+          </p>
+          <p style="margin: 1em 0.5em; text-align: center; font-size: 1.1em; font-weight: bold;">
+            📊 بعد سنة واحدة: 365% تحسن<br>
+            📊 بعد سنتين: 1300% تحسن
+          </p>
+          <p>
+            الفكرة أن التحسينات الصغيرة لا تُرى على المدى القصير، 
+            لكن على المدى الطويل تحدث فروقات ضخمة!
+          </p>
+        </div>
+
+        <div class="explanation-card">
+          <h3>🚀 كيف تطبق هذا؟</h3>
+          <p>
+            <strong>✅ ابدأ بسيط:</strong> لا تحاول تغيير كل شيء. 
+            ركز على عادة واحدة صغيرة فقط.<br><br>
+            <strong>✅ جعلها سهلة:</strong> اختر عادة يمكنك تحقيقها في 2-5 دقائق فقط.<br><br>
+            <strong>✅ راقب التقدم:</strong> استخدم هذا التطبيق لتتبع عاداتك يومياً.<br><br>
+            <strong>✅ احتفل بالانتصارات الصغيرة:</strong> كل يوم تقضيه هو انتصار!
+          </p>
+        </div>
+      </div>
+
+      <div class="book-info">
+        <h3>📖 الكتاب الأصلي</h3>
+        <p><strong>"Atomic Habits: Tiny Changes, Remarkable Results"</strong></p>
+        <p>تأليف: <strong>جيمس كلير</strong> (James Clear)</p>
+        <p>
+          هذا التطبيق مستوحى من أفكار الكتاب ولا ينسخ محتواه مباشرة. 
+          نحن نشجعك على قراءة الكتاب الأصلي للحصول على فهم أعمق وأمثلة عملية أكثر! 📚✨
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ========================
+    // STORAGE & UTILITIES
+    // ========================
+    const STORAGE_KEY = 'atomic_habits_data';
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function getDateFromKey(key) {
+      const [year, month, day] = key.split('-');
+      return new Date(year, month-1, day);
+    }
+
+    function getDaysInMonth(year, month) {
+      return new Date(year, month, 0).getDate();
+    }
+
+    function getFirstDayOfMonth(year, month) {
+      return new Date(year, month-1, 1).getDay();
+    }
+
+    function saveHabits(habits) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+    }
+
+    function loadHabits() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveCommunity(posts) {
+      localStorage.setItem('atomic_habits_community', JSON.stringify(posts));
+    }
+
+    function loadCommunity() {
+      return JSON.parse(localStorage.getItem('atomic_habits_community') || '[]');
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function getThisWeekDays() {
+      let days = [];
+      let today = new Date();
+      let offset = today.getDay()===0 ? -6 : 1-today.getDay();
+      for(let i=0; i<7; ++i) {
+        let d = new Date();
+        d.setDate(d.getDate()+offset+i);
+        days.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+      }
+      return days;
+    }
+
+    // ========================
+    // STATE & RENDERING
+    // ========================
+    let habits = loadHabits();
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+
+    function renderCalendar(habitIdx) {
+      const habit = habits[habitIdx];
+      const daysInMonth = getDaysInMonth(currentYear, currentMonth + 1);
+      const firstDay = getFirstDayOfMonth(currentYear, currentMonth + 1);
+      const today = getTodayKey();
+      
+      let calendarHTML = `
+        <div class="calendar">
+          <div class="calendar-header">
+            <div class="calendar-month">
+              ${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][currentMonth]} ${currentYear}
+            </div>
+            <div class="calendar-nav">
+              <button onclick="changeMonth(${habitIdx}, -1)">←</button>
+              <button onclick="changeMonth(${habitIdx}, 1)">→</button>
+            </div>
+          </div>
+          <div class="weekdays">
+            <div class="weekday">ح</div>
+            <div class="weekday">ن</div>
+            <div class="weekday">ث</div>
+            <div class="weekday">ع</div>
+            <div class="weekday">خ</div>
+            <div class="weekday">ج</div>
+            <div class="weekday">س</div>
+          </div>
+          <div class="calendar-days">
+      `;
+
+      // Empty cells for days before month starts
+      for (let i = 0; i < firstDay; i++) {
+        calendarHTML += `<div class="calendar-day empty"></div>`;
+      }
+
+      // Days of month
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+        const isCompleted = habit.done && habit.done[dateStr] ? true : false;
+        const isToday = dateStr === today;
+        const isPast = new Date(dateStr) > new Date() ? false : true;
+        
+        let classes = 'calendar-day';
+        if (isCompleted) classes += ' completed';
+        if (isToday) classes += ' today';
+        if (!isPast && dateStr !== today) classes += ' disabled';
+
+        calendarHTML += `
+          <div class="${classes}" onclick="toggleHabitDay(${habitIdx}, '${dateStr}')" title="${dateStr}">
+            ${day}
+          </div>
+        `;
+      }
+
+      calendarHTML += `
+          </div>
+        </div>
+      `;
+
+      return calendarHTML;
+    }
+
+    function changeMonth(habitIdx, offset) {
+      currentMonth += offset;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      } else if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderHabits();
+    }
+
+    function toggleHabitDay(habitIdx, dateStr) {
+      const date = new Date(dateStr);
+      const today = new Date(getTodayKey());
+      
+      // Only allow toggling today or past dates
+      if (date > today) return;
+
+      if (!habits[habitIdx].done) habits[habitIdx].done = {};
+      habits[habitIdx].done[dateStr] = !habits[habitIdx].done[dateStr];
+      
+      // Update streak if today
+      if (dateStr === getTodayKey()) {
+        if (habits[habitIdx].done[dateStr]) {
+          habits[habitIdx].streak = (habits[habitIdx].streak || 0) + 1;
+        } else {
+          habits[habitIdx].streak = Math.max(0, (habits[habitIdx].streak || 0) - 1);
+        }
+      }
+
+      saveHabits(habits);
+      renderHabits();
+      renderDashboard();
+    }
+
+    function renderHabits() {
+      const habZone = document.getElementById('habits');
+      habZone.innerHTML = '';
+
+      if (habits.length === 0) {
+        habZone.innerHTML = '<div class="empty-state"><p>📝 لا توجد عادات حتى الآن. أضف واحدة أعلاه!</p></div>';
+      }
+
+      habits.forEach((habit, idx) => {
+        const card = document.createElement('div');
+        card.className = 'habit-card';
+
+        card.innerHTML = `
+          <div class="habit-header">
+            <span class="habit-title">${escapeHTML(habit.title)}</span>
+            <span class="habit-streak">${habit.streak || 0} 🔥</span>
+          </div>
+
+          ${renderCalendar(idx)}
+
+          <div class="learning-steps">
+            ${renderLearningSteps(habit, idx)}
+          </div>
+
+          <div class="habit-actions">
+            <button class="card-btn" onclick="markHabitDone(${idx})">✅ تم الإنجاز اليوم</button>
+            <button class="card-btn delete" onclick="deleteHabit(${idx})">🗑️ حذف</button>
+          </div>
+        `;
+
+        habZone.appendChild(card);
+      });
+    }
+
+    function renderLearningSteps(habit, idx) {
+      const learning = [
+        {key:'learned', label:'تعلمت:', ph:'ماذا تعلمت اليوم؟'},
+        {key:'practiced', label:'مارست:', ph:'كيف مارستها؟'},
+        {key:'explained', label:'شرحت:', ph:'ملخص موجز أو تعليم'},
+      ];
+      
+      return learning.map(step => {
+        let val = (habit.learning && habit.learning[step.key] && habit.learning[step.key][getTodayKey()]) || '';
+        let complete = val && val.length > 2;
+        return `
+          <div class="learning-step${complete?' complete':''}">
+            <div class="learning-step-label">
+              <input type="checkbox" ${complete?'checked':''} onchange="return false;">
+              <span>${step.label}</span>
+            </div>
+            <textarea 
+              placeholder="${step.ph}" 
+              data-idx="${idx}" 
+              data-step="${step.key}"
+              onchange="updateLearningStep(${idx}, '${step.key}', this.value)"
+            >${val ? escapeHTML(val) : ''}</textarea>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateLearningStep(idx, step, value) {
+      if (!habits[idx].learning) habits[idx].learning = {};
+      if (!habits[idx].learning[step]) habits[idx].learning[step] = {};
+      habits[idx].learning[step][getTodayKey()] = value;
+      saveHabits(habits);
+      renderHabits();
+    }
+
+    function markHabitDone(idx) {
+      const today = getTodayKey();
+      if (!habits[idx].done) habits[idx].done = {};
+      if (!habits[idx].done[today]) {
+        habits[idx].done[today] = true;
+        habits[idx].streak = (habits[idx].streak || 0) + 1;
+      }
+      saveHabits(habits);
+      renderHabits();
+      renderDashboard();
+    }
+
+    function deleteHabit(idx) {
+      if (confirm('هل تريد حذف هذه العادة؟')) {
+        habits.splice(idx, 1);
+        saveHabits(habits);
+        renderHabits();
+        renderDashboard();
+      }
+    }
+
+    function renderDashboard() {
+      let weekDays = getThisWeekDays();
+      let total = habits.length * weekDays.length;
+      let completed = habits.reduce((acc, h) => acc + weekDays.filter(d => h.done && h.done[d]).length, 0);
+      let percent = total ? Math.round(completed/total*100) : 0;
+      document.getElementById('progress-bar').style.width = (percent > 100 ? 100 : percent) + "%";
+
+      let today = getTodayKey();
+      let streak = habits.filter(h => h.done && h.done[today]).length;
+      document.getElementById('today-streak').textContent = `السلسلة: ${streak} 🔥`;
+      document.getElementById('week-progress').textContent = `أسبوعي: ${percent}%`;
+
+      let yearlyGrowth = (Math.pow(1.01, 365)-1)*100;
+      document.getElementById('growth').textContent = `النمو السنوي: ${yearlyGrowth.toFixed(0)}%`;
+    }
+
+    function renderCommunity() {
+      const posts = loadCommunity().slice(-6);
+      const fallback = [
+        '"لم أفوت يوماً واحداً من القراءة هذا الأسبوع!"',
+        '"ثلاثة أسابيع متتالية من الرياضة المبكرة!"',
+        '"تحسنت مفرداتي الإنجليزية يومياً، الآن أشعر بثقة أكثر."',
+        '"الخطوات الصغيرة تصنع تغييرات كبيرة."',
+        '"1% مني يومياً يتراكم بالفعل!"',
+        '"العادات الذرية غيرت حياتي بالفعل."'
+      ];
+      const pool = [...posts, ...fallback];
+      let html = pool.slice(-6).map(q => `<span class="com-card">${escapeHTML(q)}</span>`).join('');
+      document.getElementById('community-posts').innerHTML = html;
+    }
+
+    // ========================
+    // EVENT LISTENERS
+    // ========================
+    document.getElementById('habit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('habit-input').value.trim();
+      if (!val) return;
+
+      habits.push({
+        title: val,
+        streak: 0,
+        done: {},
+        learning: {}
+      });
+
+      saveHabits(habits);
+      document.getElementById('habit-input').value = '';
+      currentMonth = new Date().getMonth();
+      currentYear = new Date().getFullYear();
+      renderHabits();
+      renderDashboard();
+    });
+
+    // ========================
+    // INITIAL RENDER
+    // ========================
+    renderHabits();
+    renderDashboard();
+
+    setTimeout(() => {
+      if (habits.length > 0 && Math.random() > 0.5) {
+        let recent = habits[Math.floor(Math.random()*habits.length)];
+        let act = ["شارك سلسلته!","تعلم شيئاً جديداً!","نشر تحسنه!"];
+        let msg = `"${recent.title}": ${act[Math.floor(Math.random()*act.length)]}`;
+        let comm = loadCommunity();
+        comm.push(msg);
+        saveCommunity(comm);
+        renderCommunity();
+      } else {
+        renderCommunity();
+      }
+    }, 1200);
+  </script>
+</body>
+</html>
